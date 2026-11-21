@@ -134,6 +134,20 @@
       "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1122823.04906337b6d5/nixexprs.tar.zst",
       "hash": "sha256-vJoAj1xon3Mhfc8FZ5uBrPyZee9Eqa05gG/taXv6iZ8="
     },
+    "seq-image": {
+      "type": "Container",
+      "image_name": "datalust/seq",
+      "image_tag": "latest",
+      "image_digest": "sha256:76f6ecdf9f742442f5b7e31eb9b94084b952af0575049d5c1e9d9101a6c8100f",
+      "hash": "sha256-WWx+lCMmp5RYzPz01TAHs/Sh5ax6yROCUXDZ9gW61Xs="
+    },
+    "seq-input-syslog-image": {
+      "type": "Container",
+      "image_name": "datalust/seq-input-syslog",
+      "image_tag": "latest",
+      "image_digest": "sha256:a4fd09b86cb12988220e628e4b1ed16abf9804dd8dff1fb23f2b422ce27e2574",
+      "hash": "sha256-lrXzGPwOw/MiuCcLuyd4MkiwWMyh1C4fsuGpd1kE2JI="
+    },
     "tvheadend-image": {
       "type": "Container",
       "image_name": "lscr.io/linuxserver/tvheadend",

@@ -327,6 +327,21 @@
         port = 443;
       };
     };
+    seq = {
+      host = nodes.kanto;
+      port = 5341;
+      syslog_port = 514;
+      dashy = {
+        section = "valvonta";
+        title = "Seq";
+        description = "Lokien hallinta";
+        icon = "https://seq.kanto.lan.jhakonen.com/favicon.png";
+      };
+      public = {
+        domain = "seq.kanto.lan.jhakonen.com";
+        port = 443;
+      };
+    };
     skanneri-ads-1700w = {
       host = nodes.ads-1700w;
       port = 80;
