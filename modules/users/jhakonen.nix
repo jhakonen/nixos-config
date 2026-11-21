@@ -9,15 +9,17 @@
         "networkmanager"  # https://wiki.nixos.org/wiki/NetworkManager
       ]);
     };
+
+    age.secrets.mosquitto-client-password = {
+      file = ../../agenix/mqtt-password.age;
+      owner = "jhakonen";
+      mode = "0400";
+    };
   };
 
-  den.aspects.jhakonen.homeManager = { config, pkgs, ... }: let
-    passwordFile = config.age.secrets.mosquitto-password.path;
+  den.aspects.jhakonen.homeManager = { config, osConfig, pkgs, ... }: let
+    passwordFile = osConfig.age.secrets.mosquitto-client-password.path;
   in {
-    age.secrets.mosquitto-password = {
-      file = ../../agenix/mqtt-password.age;
-    };
-
     home.packages = [ pkgs.mosquitto ];
 
     home.shellAliases = {
