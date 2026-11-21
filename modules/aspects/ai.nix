@@ -12,18 +12,20 @@
       ];
     };
 
-    provides.jhakonen.homeManager = {
+    provides.jhakonen.homeManager = { pkgs, ... }: {
       programs.pi-coding-agent = {
         enable = true;
         context = ''
           - When unsure what to do ask user first for their decision.
         '';
+        extraPackages = [ pkgs.nodejs ];
         settings = {
           defaultProvider = "openrouter";
           defaultModel = "openrouter/auto";
           defaultThinkingLevel = "medium";
           packages = [
             "npm:@gotgenes/pi-permission-system"
+            "npm:pi-plan"
           ];
         };
         mutableSettings = true;
