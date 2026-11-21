@@ -89,13 +89,25 @@
     }];
   };
 
+  den.aspects.raami.nixos = { pkgs, ... }: {
+    # Seq:n osoite ja API-avain on konfiguroitu käsin komennoilla:
+    #   seqcli config set -k connection.serverUrl -v https://seq.kanto.lan.jhakonen.com
+    #   seqcli config set -k connection.apiKey -v your-api-key
+    environment.systemPackages = [ pkgs.seq-cli ];
+  };
+
   # Lähetä kaikkien koneiden systemd-journal lokit syslogilla Seq-palvelimelle
-  den.default.nixos = { config, ... }: {
+  den.default.nixos = { config, options, ... }: {
+    services.journald =
+      if options ? services.journald.settings.Journal then
+        { settings.Journal.ForwardToSyslog = false; } # NixOS 26.11+
+      else
+        { forwardToSyslog = false; }; # NixOS 26.05
     services.rsyslogd = {
       enable = true;
       defaultConfig = "";
       extraConfig = ''
-        module(load="imjournal" StateFile="imjournal.state")
+        module(load="imjournal" StateFile="imjournal.state" IgnorePreviousMessages="on")
 
         *.* action(
           type="omfwd"

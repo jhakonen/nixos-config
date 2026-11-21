@@ -67,9 +67,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "2b13c9cb3aa20653e6f8ee0b7f8331a53ea9b0a9",
-      "url": "https://github.com/nix-community/home-manager/archive/2b13c9cb3aa20653e6f8ee0b7f8331a53ea9b0a9.tar.gz",
-      "hash": "sha256-+CPrP74GDJ63f7bgEFC9Av4hbxc7K9WUNv1ZVRifRe8="
+      "revision": "6857c7f7c338ad181729c52071386b0d3afa24bc",
+      "url": "https://github.com/nix-community/home-manager/archive/6857c7f7c338ad181729c52071386b0d3afa24bc.tar.gz",
+      "hash": "sha256-1RJm4DEu7YHJv94sjSY7sjqT+kHx/AUwmtUN4dtFBUo="
     },
     "import-tree": {
       "type": "Git",
@@ -117,22 +117,22 @@
       "type": "Channel",
       "name": "nixos-26.05",
       "artifact": "nixexprs.tar.zst",
-      "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.14630.f68407657ad2/nixexprs.tar.zst",
-      "hash": "sha256-brwp4mLw1LUBC4FDrBluV5II+2lJRLl+qnpNd1wjPoo="
+      "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.14894.ab5c18fdedfc/nixexprs.tar.zst",
+      "hash": "sha256-xVwloUjz7paCDnvN5dkrasmAGV+O6uyRUPFHxv2w3VA="
     },
     "nixpkgs-small": {
       "type": "Channel",
       "name": "nixos-26.05-small",
       "artifact": "nixexprs.tar.zst",
-      "url": "https://releases.nixos.org/nixos/26.05-small/nixos-26.05.14840.69467f449339/nixexprs.tar.zst",
-      "hash": "sha256-WwtfcTiuxYr9VTKf0gUfql5ii+mohsYt95InlBPrBLQ="
+      "url": "https://releases.nixos.org/nixos/26.05-small/nixos-26.05.15006.cd438274d239/nixexprs.tar.zst",
+      "hash": "sha256-2CzRju+rVpO4iCBQSPObqMcxwAU7ZbvczsBW6NoDy2A="
     },
     "nixpkgs-unstable": {
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.zst",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1122823.04906337b6d5/nixexprs.tar.zst",
-      "hash": "sha256-vJoAj1xon3Mhfc8FZ5uBrPyZee9Eqa05gG/taXv6iZ8="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.zst",
+      "hash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q="
     },
     "seq-image": {
       "type": "Container",
