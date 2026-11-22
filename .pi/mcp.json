@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "seq": {
+      "command": "seqcli",
+      "args": [
+        "mcp",
+        "run"
+      ]
+    }
+  }
+}

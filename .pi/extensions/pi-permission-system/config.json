@@ -1,0 +1,38 @@
+{
+  "permission": {
+    "*": "ask",
+    "path": {
+      "*": "allow",
+      "nixos-config.key": "deny"
+    },
+    "bash": {
+      "*": "ask",
+      "cat *": "allow",
+      "cd *": "allow",
+      "command *": "allow",
+      "cut *": "allow",
+      "echo *": "allow",
+      "head *": "allow",
+      "for *": "allow",
+      "git add *": "deny",
+      "grep *": "allow",
+      "ls *": "allow",
+      "nix eval *": "allow",
+      "nix-instantiate *": "allow",
+      "printf *": "allow",
+      "rg *": "allow",
+      "rm -rf *": "deny",
+      "sed *": "allow",
+      "ssh *": "deny",
+      "sudo *": "deny",
+      "tail *": "allow",
+      "true": "allow"
+    },
+    "read": "allow",
+    "external_directory": {
+      "*": "ask",
+      "/tmp": "allow",
+      "/nix/store": "allow"
+    }
+  }
+}
