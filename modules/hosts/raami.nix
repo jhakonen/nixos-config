@@ -12,6 +12,7 @@
       den.aspects.fw13pro-audio
       den.aspects.git
       den.aspects.koti
+      den.aspects.mosquitto-client
       den.aspects.sonos
       den.aspects.tailscale
       den.aspects.virtualization

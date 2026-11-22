@@ -5,6 +5,7 @@
 
   den.aspects.kanto = {
     includes = [
+      den.aspects.mosquitto-client
       den.aspects.nginx
       den.aspects.tailscale
     ];
