@@ -109,9 +109,43 @@
       extraConfig = ''
         module(load="imjournal" StateFile="imjournal.state" IgnorePreviousMessages="on")
 
+        # Podmanin journald-ajuri merkitsee Seq-kontin lokit tasolle PRIORITY=3 (error),
+        # vaikka Seq:n konsoliviestissä on tarkempi [AIKA LVL]-etuliite.
+        # Välitetään Seq:n lokit RSYSLOG_SyslogProtocol23Format-muodossa
+        # vastaavalla RFC 5424 PRI -arvolla (oletuksena INFO).
+        template(
+          name="seqNormalized"
+          type="string"
+          string="<%$.seq_pri%>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% %STRUCTURED-DATA% %msg%\n"
+        )
+
+        if ($programname == "seq") then {
+          set $.seq_level = re_extract($msg, "^\\[[0-9]{2}:[0-9]{2}:[0-9]{2} (VRB|DBG|INF|WRN|ERR|FTL)\\]", 0, 1, "");
+          if ($.seq_level == "VRB" or $.seq_level == "DBG") then
+            set $.seq_pri = 15;
+          else if ($.seq_level == "WRN") then
+            set $.seq_pri = 12;
+          else if ($.seq_level == "ERR") then
+            set $.seq_pri = 11;
+          else if ($.seq_level == "FTL") then
+            set $.seq_pri = 10;
+          else
+            set $.seq_pri = 14;
+
+          action(
+            type="omfwd"
+            target="kanto.tailscale.jhakonen.com"
+            port="${toString config.catalog.services.seq.syslog_port}"
+            protocol="udp"
+            template="seqNormalized"
+          )
+          stop
+        }
+
+        # Kaikki muut palvelut
         *.* action(
           type="omfwd"
-          target="kanto.lan.jhakonen.com"
+          target="kanto.tailscale.jhakonen.com"
           port="${toString config.catalog.services.seq.syslog_port}"
           protocol="udp"
           template="RSYSLOG_SyslogProtocol23Format"
