@@ -5,6 +5,7 @@
     nixos = { lib, pkgs, ... }: {
       environment.systemPackages = [
         pkgs.wl-clipboard  # pi:n riippuvuus
+        pkgs.unstable.lmstudio
         # pkgs.mistral-vibe  -- 20.9.2026 kääntäminen epäonnistuu unstablessa
         pkgs.unstable.opencode
         pkgs.unstable.opencode-desktop
