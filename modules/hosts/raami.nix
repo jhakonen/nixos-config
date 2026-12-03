@@ -53,6 +53,11 @@
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;
       boot.kernelModules = [ "kvm-intel" ];
+      boot.kernelParams = [
+        # Korjaa USB-SATA sovittimien epävakauden kytkemällä pois päältä UAS tuen
+        #   174c:55aa - Delock SATA-telakka
+        "usb-storage.quirks=174c:55aa:u"
+      ];
 
       boot.initrd.luks.devices."luks-e74395fd-4716-4b8b-ab65-70255933ece8".device = "/dev/disk/by-uuid/e74395fd-4716-4b8b-ab65-70255933ece8";
       boot.initrd.luks.devices."luks-38136262-80c8-4d71-989e-9f3312352aaf".device = "/dev/disk/by-uuid/38136262-80c8-4d71-989e-9f3312352aaf";
