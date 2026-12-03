@@ -246,7 +246,6 @@ func buildMachine(command string, machineName string, entrypoint string, isRemot
 		"--why", fmt.Sprintf("Rakennetaan %s konetta", machineName),
 		"nh", "os", command,
 		"--file", configFile,
-		"--no-systemd-run", // Tämän voi poistaa NixOS 26.11 versiossa: https://github.com/nix-community/nh/issues/874
 		fmt.Sprintf("flake.nixosConfigurations.%s", machineName),
 	}
 	if isRemote {
@@ -255,7 +254,6 @@ func buildMachine(command string, machineName string, entrypoint string, isRemot
 			"--hostname", machineName,
 			"--target-host", fmt.Sprintf("root@%s", machineName),
 			"--elevation-strategy", "none",
-			"--ask",
 		)
 	}
 

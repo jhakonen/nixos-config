@@ -68,11 +68,11 @@ nix-copy-closure --to root@kanto /nix/store/bgxpkjnfx9dp3yyjvkcrmcpmga0qiy1w-gra
 # Järjestelmän päivitys uudempaan Nixos julkaisuun
 
 ```bash
-npins update [<inputin nimi>]
+tack update && npins update
 
 # Inputtien lisääminen
-npins add github nixos nixpkgs --branch nixos-25.11
-npins add github nix-community home-manager --branch release-25.11
+tack add nixpkgs https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst
+# Docker konttien lisääminen
 npins add container ghcr.io/lemonade-sdk/lemonade-server latest --name lemonade-server
 ```
 

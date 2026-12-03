@@ -29,13 +29,6 @@ in {
       };
     };
 
-    # Korjaa ongelman https://github.com/NixOS/nixpkgs/pull/539583
-    # Tämän voinee poistaa NixOS 26.11 versiossa.
-    systemd.services.beszel-hub.serviceConfig.ExecStartPre = lib.mkForce [
-      "${config.services.beszel.hub.package}/bin/beszel-hub migrate up"
-      "${config.services.beszel.hub.package}/bin/beszel-hub migrate history-sync"
-    ];
-
     services.nginx.virtualHosts.${config.catalog.services.beszel.public.domain} = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString config.catalog.services.beszel.port}";

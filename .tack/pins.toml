@@ -29,22 +29,19 @@ nixpkgs = "nixpkgs"
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 
 [inputs.nixpkgs-small]
-url = "https://channels.nixos.org/nixos-26.05-small/nixexprs.tar.zst"
+url = "https://channels.nixos.org/nixos-26.11-small/nixexprs.tar.zst"
 
 [inputs.nixpkgs]
-url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
+url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
 
 [inputs.agenix]
 url = "github:ryantm/agenix"
-
-[inputs.deb]
-url = "github:denful/den"
 
 [inputs.den]
 url = "github:denful/den"
 
 [inputs.home-manager]
-url = "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz"
+url = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz"
 
 [inputs.home-manager-unstable]
 url = "https://github.com/nix-community/home-manager/archive/master.tar.gz"

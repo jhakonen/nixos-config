@@ -98,11 +98,7 @@
 
   # Lähetä kaikkien koneiden systemd-journal lokit syslogilla Seq-palvelimelle
   den.default.nixos = { config, options, ... }: {
-    services.journald =
-      if options ? services.journald.settings.Journal then
-        { settings.Journal.ForwardToSyslog = false; } # NixOS 26.11+
-      else
-        { forwardToSyslog = false; }; # NixOS 26.05
+    services.journald.settings.Journal.ForwardToSyslog = false;
     services.rsyslogd = {
       enable = true;
       defaultConfig = "";
