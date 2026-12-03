@@ -7,12 +7,14 @@
     },
     "bash": {
       "*": "ask",
+      "awk *": "allow",
       "cat *": "allow",
       "cd *": "allow",
       "command *": "allow",
       "cut *": "allow",
       "echo *": "allow",
       "head *": "allow",
+      "find *": "allow",
       "for *": "allow",
       "git add *": "deny",
       "grep *": "allow",
@@ -24,9 +26,12 @@
       "rm -rf *": "deny",
       "sed *": "allow",
       "ssh *": "deny",
+      "sort *": "allow",
       "sudo *": "deny",
       "tail *": "allow",
-      "true": "allow"
+      "true": "allow",
+      "uniq *": "allow",
+      "wc *": "allow"
     },
     "read": "allow",
     "external_directory": {
