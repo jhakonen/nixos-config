@@ -294,6 +294,8 @@
       # avaimet agenttiin
       programs.ssh.startAgent = true;
 
+      programs.tack.enable = true;
+
       programs.direnv = {
         enable = true;
         silent = true;
