@@ -72,6 +72,12 @@ tack update && npins update
 
 # Inputtien lisääminen
 tack add nixpkgs https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst
+
+# PR-muutos inputtiin
+tack patch add nixpkgs-unstable https://github.com/NixOS/nixpkgs/pull/518221
+# Tai tiedostosta
+tack patch add nixpkgs-unstable ./data/pr-518221-tasks-org.patch
+
 # Docker konttien lisääminen
 npins add container ghcr.io/lemonade-sdk/lemonade-server latest --name lemonade-server
 ```

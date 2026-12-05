@@ -263,6 +263,9 @@
         obsidian
         renameutils  # qmv
         sublime4-dev # sublime4 -paketissa plugin host 3.8 kaatuu 20.9.2026
+        (tasks-org.overrideAttrs (old: {
+          buildInputs = old.buildInputs ++ [ glib libxkbcommon ];
+        }))
         trayscale
 
         unstable.calibre

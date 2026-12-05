@@ -27,6 +27,7 @@ nixpkgs = "nixpkgs"
 
 [inputs.nixpkgs-unstable]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+patches = ["https://github.com/NixOS/nixpkgs/pull/518221"]
 
 [inputs.nixpkgs-small]
 url = "https://channels.nixos.org/nixos-26.11-small/nixexprs.tar.zst"
