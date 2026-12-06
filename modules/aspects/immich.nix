@@ -70,4 +70,98 @@
       conditions = [ "[STATUS] == 200" ];
     }];
   };
+
+  den.aspects.tunneli.nixos = { config, ... }: let
+    proxyUrl = "https://${config.catalog.services.immich.tailscale.domain}";
+  in {
+    # Perustuu ohjeisiin:
+    #   https://dataswamp.org/~solene/2026-10-21-caddy-forward-auth-public-share-links.html
+    services.caddy.extraConfig = ''
+      (share_key_immich) {
+        reverse_proxy ${proxyUrl} {
+          method GET
+          rewrite /api/users/me?key={args[0]}
+          @valid_key status 403
+          handle_response @valid_key {
+            vars share_key valid
+          }
+          handle_response {
+            respond 404
+          }
+        }
+        reverse_proxy ${proxyUrl}
+      }
+    '';
+    services.caddy.virtualHosts.${config.catalog.services.immich.share.domain} = {
+      # Käytä Let's Encrypt sertifikaattia
+      useACMEHost = "jhakonen.com";
+      extraConfig = ''
+        # a visitor must not be able to send its own credentials
+        request_header -X-Immich-Share-Key
+        request_header -X-Immich-Share-Slug
+        request_header -X-Immich-User-Token
+        request_header -X-Immich-Session-Token
+        request_header -X-Api-Key
+        request_header -Authorization
+
+        # page of a share: /share/<key> and /share/<key>/photos/<asset>
+        @share_page path_regexp page ^/share/([A-Za-z0-9_-]+)(/photos/[0-9a-f-]{36})?/?$
+
+        # API routes used by a share page, with ?key=<key>
+        @api_read {
+          method GET
+          path_regexp ^/api/(shared-links/me|albums/[0-9a-f-]{36}(/map-markers)?|assets/[0-9a-f-]{36}(/original|/thumbnail|/video/playback|/video/stream/.+)?|timeline/buckets?)$
+          expression `{query.key}.matches("^[A-Za-z0-9_-]+$")`
+        }
+        @api_post {
+          method POST
+          path /api/shared-links/login /api/download/info /api/download/archive
+          expression `{query.key}.matches("^[A-Za-z0-9_-]+$")`
+        }
+        @api_delete {
+          method DELETE
+          path_regexp ^/api/assets/[0-9a-f-]{36}/video/stream/.+$
+          expression `{query.key}.matches("^[A-Za-z0-9_-]+$")`
+        }
+
+        # requests without a key, and static files of the web interface
+        @share_config {
+          method GET
+          path /api/public/config /api/server/config /api/server/features /api/server/media-types
+        }
+        @share_static {
+          method GET
+          path /_app/* /*.css /*.png /*.svg /service-worker.js
+        }
+
+        handle @share_page {
+          import share_key_immich {re.page.1}
+        }
+
+        handle @api_read {
+          import share_key_immich {query.key}
+        }
+
+        handle @api_post {
+          import share_key_immich {query.key}
+        }
+
+        handle @api_delete {
+          import share_key_immich {query.key}
+        }
+
+        handle @share_config {
+          reverse_proxy ${proxyUrl}
+        }
+
+        handle @share_static {
+          reverse_proxy ${proxyUrl}
+        }
+
+        handle {
+          respond 404
+        }
+      '';
+    };
+  };
 }
