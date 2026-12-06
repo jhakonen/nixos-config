@@ -5,7 +5,7 @@
 
   den.aspects.tunneli = {
     includes = [
-      den.aspects.nginx
+      den.aspects.caddy
       den.aspects.tailscale
     ];
 
@@ -48,14 +48,18 @@
 
       services.openssh.enable = true;
 
-      services.nginx = {
-        enable = true;
-        clientMaxBodySize = "0";
-        proxyTimeout = "10h";
-        recommendedGzipSettings = true;
-        recommendedOptimisation = true;
-        recommendedProxySettings = true;
-        recommendedTlsSettings = true;
+      services.caddy = {
+        globalConfig = ''
+          default_sni jhakonen.com
+          fallback_sni jhakonen.com
+          grace_period 30s
+        '';
+
+        virtualHosts.":443" = {
+          useACMEHost = "jhakonen.com";
+          extraConfig = "respond 404";
+        };
+        virtualHosts.":80".extraConfig = "respond 404";
       };
 
       # Älä muuta ellei ole pakko, ei edes uudempaan versioon päivittäessä

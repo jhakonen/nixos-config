@@ -84,18 +84,12 @@ in
 
   # Tunneli webhookia varten
   den.aspects.tunneli.nixos = { config, ... }: {
-    services.nginx = {
-      enable = true;
-      virtualHosts.${config.catalog.services.n8n.tunnel.domain} = {
-        locations."/" = {
-          proxyPass = "http://kanto.tailscale.jhakonen.com:${toString port}";
-          proxyWebsockets = true;
-          recommendedProxySettings = true;
-        };
-        # Käytä Let's Encrypt sertifikaattia
-        addSSL = true;
-        useACMEHost = "jhakonen.com";
-      };
+    services.caddy.virtualHosts.${config.catalog.services.n8n.tunnel.domain} = {
+      # Käytä Let's Encrypt sertifikaattia
+      useACMEHost = "jhakonen.com";
+      extraConfig = ''
+        reverse_proxy http://kanto.tailscale.jhakonen.com:${toString port}
+      '';
     };
   };
 }

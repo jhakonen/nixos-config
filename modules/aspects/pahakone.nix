@@ -1,17 +1,15 @@
 {
   den.aspects.tunneli.nixos = { config, ... }: {
-    services.nginx = {
-      enable = true;
-      virtualHosts.${config.catalog.services.kalenteri.public.domain} = {
-        locations."/" = {
-          proxyPass = "https://${config.catalog.nodes.veljen-nassi.ip.tailscale}:20003";
-          proxyWebsockets = true;
-          recommendedProxySettings = true;
-        };
-        # Käytä Let's Encrypt sertifikaattia
-        addSSL = true;
-        useACMEHost = "jhakonen.com";
-      };
+    services.caddy.virtualHosts.${config.catalog.services.kalenteri.public.domain} = {
+      # Käytä Let's Encrypt sertifikaattia
+      useACMEHost = "jhakonen.com";
+      extraConfig = ''
+        reverse_proxy https://${config.catalog.nodes.veljen-nassi.ip.tailscale}:20003 {
+          transport http {
+            tls_insecure_skip_verify
+          }
+        }
+      '';
     };
   };
 
