@@ -1,0 +1,13 @@
+diff --git a/web/src/lib/components/asset-viewer/VideoNativeViewer.svelte b/web/src/lib/components/asset-viewer/VideoNativeViewer.svelte
+index b8ade67aa324..d66c57c7b86e 100644
+--- a/web/src/lib/components/asset-viewer/VideoNativeViewer.svelte
++++ b/web/src/lib/components/asset-viewer/VideoNativeViewer.svelte
+@@ -434,7 +434,7 @@
+         {/if}
+ 
+         {#if extendedControls}
+-          <media-settings-menu hidden anchor="auto" class="min-w-3xs rounded-xl border border-light-300 shadow-sm">
++          <media-settings-menu hidden anchor="auto" class="z-10 min-w-3xs rounded-xl border border-light-300 shadow-sm">
+             <Icon slot="checked-indicator" icon={mdiCheck} class="m-2" />
+             <media-settings-menu-item class="mx-1 rounded-lg p-1 ps-2">
+               {$t('media_chrome.playback_rate')}

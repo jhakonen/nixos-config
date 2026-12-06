@@ -9,6 +9,19 @@
         # Tarvitaan videoiden laitteistokoodausta varten
         "/dev/dri/renderD128"
       ];
+
+      # Pätsää videotoiston asetusvalikko (toistonopeus / videolaatu) näkymään
+      # ohjainpalkin yläpuolelle. Ilman pätsiä valikon alarivi jää harmaaksi
+      # eikä siihen pysty klikkaamaan.
+      # Perustuu korjaukseen:
+      #   https://github.com/immich-app/immich/pull/33544
+      # Poista kun nixpkgsin immich on versiossa, joka sisältää korjauksen
+      # (ensimmäinen korjattu julkaisu on v3.4.3).
+      package = pkgs.immich.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          ../../data/immich-pr-33544-video-settings-menu.patch
+        ];
+      });
     };
 
     # Ota käyttöön videon laitteistopohjainen koodaustuki
