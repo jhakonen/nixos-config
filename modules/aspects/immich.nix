@@ -5,6 +5,10 @@
     services.immich = {
       enable = true;
       port = config.catalog.services.immich.port;
+      accelerationDevices = [
+        # Tarvitaan videoiden laitteistokoodausta varten
+        "/dev/dri/renderD128"
+      ];
     };
 
     # Ota käyttöön videon laitteistopohjainen koodaustuki
